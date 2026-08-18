@@ -12,7 +12,7 @@ func EvaluateEntryPermitCanBeSubmitted(ctx Context) (Result, error) {
 	if ctx.Status != "draft" {
 		return deny("entrypermit_state", "only draft entry_permits can be submitted"), nil
 	}
-	required := []string{"plan_approved", "vehicle_reserved", "window_confirmed"}
+	required := []string{"plan_approved", "vehicle_reserved", "technician_complete", "window_confirmed"}
 	missing := []string{}
 	for _, key := range required {
 		if !ctx.Flags[key] {
